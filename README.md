@@ -3,8 +3,21 @@
 Un sito di giochi natalizi da proiettare sulla LIM: la classe si divide in **due squadre** che si sfidano.
 Funziona su internet (GitHub Pages) e anche **senza internet**, da una chiavetta USB.
 
-**Giochi disponibili in questa versione:** Tombola natalizia, Gioco dell'oca di Natale, Memory di Natale, Quiz di Natale, Nomi cose città, Taboo/Pictionary/Mimo, Mercante in fiera, Ruota della fortuna e Freeze Dance.
-Gli ultimi due giochi del progetto (Caccia al tesoro ed Escape room) si aggiungono nella prossima versione: compariranno da soli nella Home.
+**Gli 11 giochi:**
+
+| Gioco | In breve |
+|---|---|
+| 🎄 Tombola natalizia | con le figure o con i numeri da 1 a 90; cartelle stampabili |
+| 🎲 Gioco dell'oca di Natale | 63 caselle, caselle speciali e caselle con le domande |
+| 🃏 Memory di Natale | coppie di figure, oppure figura + parola in italiano o in inglese |
+| ❓ Quiz di Natale | 61 domande in 6 argomenti, a turni o a prenotazione |
+| 🗺️ Caccia al tesoro | in classe con i biglietti nascosti, oppure solo digitale con la mappa |
+| ✏️ Nomi, cose, città… di Natale | lettera estratta, timer, punteggio calcolato dal computer |
+| 🎭 Taboo, Pictionary e Mimo | carta segreta, lavagna per disegnare, 67 carte |
+| 🔨 Mercante in fiera | asta con i gettoni, premi coperti, eliminazione |
+| 🚪 Fuga dal laboratorio (escape room) | 6 enigmi diversi, a turno o in parallelo con le schede stampate |
+| 🎡 Ruota della fortuna | ruota da far girare, frase nascosta, consonanti e vocali |
+| ❄️ Freeze Dance | musica che si ferma a sorpresa: FREEZE! |
 
 ---
 
@@ -59,6 +72,8 @@ I nomi delle squadre, i punteggi e la classifica restano salvati **nel browser d
 - **Nomi, cose, città:** le squadre scrivono su un foglio; dopo lo STOP l'insegnante scrive le risposte sullo schermo e il computer conta i punti (10 se diversa, 5 se uguale all'altra squadra, 0 se vuota o non valida). Le risposte che non iniziano con la lettera giusta si segnano da sole come non valide; un tocco sulla ✗ cambia il giudizio.
 - **Taboo, Pictionary e Mimo:** la carta resta segreta e si vede solo **tenendo premuto** «Tieni premuto per vedere la carta». In Pictionary si disegna sulla lavagna dello schermo (6 colori, 3 spessori, gomma, cancella tutto).
 - **Mercante in fiera:** asta con i gettoni ⭐ (o distribuzione a caso), 3 premi coperti, eliminazione e vendita di carte tra le squadre. Il pulsante **🖨️ Stampa** stampa i due mazzi in A4.
+- **Caccia al tesoro:** nella scheda Gioca c'è l'editor delle tappe (indizio, luogo del nascondiglio, codice di 3–4 caratteri), che restano salvate su questo computer. Le due squadre fanno le tappe in **ordine diverso**. Con **🖨️ Stampa i biglietti** escono i biglietti di ogni squadra (codice + indizio successivo) con un tagliando per voi che dice dove nasconderli. La variante **solo digitale** usa una catena di indovinelli che scopre la mappa del tesoro.
+- **Escape room:** *a turno* ogni squadra gioca tutta la fuga sullo schermo (le due squadre hanno enigmi diversi, vince il tempo migliore); *in parallelo* le squadre risolvono le schede stampate (pulsante **🖨️ Stampa**) e vengono a scrivere i codici; vince chi apre per primo l'ultima porta. Ogni porta ha 3 aiuti, che costano 1 minuto o 1 punto.
 - **Freeze Dance:** la musica si ferma a sorpresa; con «+1 congelato» segnate chi si muove (ogni congelato regala un punto all'altra squadra).
 
 ---
@@ -74,6 +89,8 @@ I contenuti modificabili stanno nella cartella **`dati/`**. Si aprono con un edi
 | `dati/frasi-ruota.js` | le frasi nascoste della Ruota della fortuna, con la categoria |
 | `dati/categorie-nomi-cose-citta.js` | le categorie di Nomi, cose, città e le lettere escluse all'inizio |
 | `dati/carte-taboo.js` | le carte di Taboo, Pictionary e Mimo (parola, 3 parole vietate, modalità) |
+| `dati/caccia-al-tesoro.js` | le tappe di esempio e gli indovinelli della caccia solo digitale (le tappe vere si scrivono nella pagina del gioco) |
+| `dati/escape-room.js` | storia, enigmi, codici e aiuti dell'escape room (due serie di 6 porte) |
 | `dati/musica.js` | l'elenco delle canzoni per il Freeze Dance (facoltativo) |
 
 **Esempio di domanda** (in `dati/quiz.js`). La **prima** risposta scritta è sempre quella giusta: il gioco le mescola da solo.
@@ -137,7 +154,20 @@ Usate solo musica che potete usare in classe. Se il sito è pubblico su GitHub, 
 
 ---
 
-## 6. Scorciatoie da tastiera
+## 6. Cosa si può stampare
+
+Il pulsante **🖨️ Stampa** in alto compare nei giochi che hanno qualcosa da stampare (formato A4):
+
+- **Tombola:** le cartelle della partita o cartelle nuove (figure o numeri);
+- **Caccia al tesoro:** i biglietti da nascondere, divisi per squadra;
+- **Escape room:** le schede degli enigmi per la modalità in parallelo (una per squadra, con enigmi diversi);
+- **Mercante in fiera:** i due mazzi di carte da ritagliare.
+
+Nella finestra di stampa del browser scegliete il formato A4; se volete i colori, attivate "Grafica di sfondo".
+
+---
+
+## 7. Scorciatoie da tastiera
 
 | Tasto | Cosa fa |
 |---|---|
@@ -151,11 +181,11 @@ Usate solo musica che potete usare in classe. Se il sito è pubblico su GitHub, 
 
 ---
 
-## 7. Privacy
+## 8. Privacy
 
 Il sito non usa cookie, statistiche o servizi esterni e non invia dati in rete. Nomi delle squadre e punteggi restano solo sul computer di classe. Non inserite nomi e cognomi dei bambini.
 
-## 8. Crediti
+## 9. Crediti
 
 - Font **Fredoka** e **Berkshire Swash**, licenza SIL Open Font License 1.1 (testi delle licenze in `assets/font/`).
 - Suoni generati dal browser (Web Audio API). Melodie di pubblico dominio: *Jingle Bells*, *Deck the Halls*, *We Wish You a Merry Christmas*.

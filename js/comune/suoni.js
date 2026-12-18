@@ -299,6 +299,13 @@
     impostaMuto: impostaMuto,
     alternaMuto: function () { impostaMuto(!muto); },
     ascolta: function (fn) { ascoltatori.push(fn); },
-    frequenza: frequenza
+    frequenza: frequenza,
+    /** Suona una singola nota (frequenza in Hz), per esempio per le luci dell'Escape room. */
+    nota: function (freq, durata) {
+      if (muto || !contesto()) return;
+      var t = ctx.currentTime + 0.01;
+      campana(freq, t, durata || 0.5, 0.22);
+      tono(freq, t, (durata || 0.5) * 0.8, { tipo: 'triangle', volume: 0.1 });
+    }
   };
 })();
