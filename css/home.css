@@ -1,0 +1,138 @@
+/* =========================================================
+   home.css — Stili della pagina iniziale e della finestra
+   "Imposta squadre"
+   ========================================================= */
+
+.home { max-width: 1500px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 40px) 30px; }
+.home .finestra-sfondo, .home .annuncio { position: fixed; }
+
+.home-testata { position: relative; text-align: center; padding: 10px 0 6px; }
+.home-comandi { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: -20px; }
+.home-titolo { display: flex; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 40px); }
+.home-titolo h1 {
+  font-family: var(--font-titoli);
+  font-weight: 400;
+  color: var(--rosso);
+  font-size: clamp(44px, 7.5vw, 104px);
+  line-height: 1;
+  margin: 0;
+  text-shadow: 0 3px 0 rgba(224, 166, 42, 0.35);
+}
+.home-titolo h1 span { display: block; color: var(--verde); font-size: 0.55em; margin-top: 0.15em; }
+.home-deco {
+  width: clamp(80px, 11vw, 160px); height: clamp(80px, 11vw, 160px);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--ombra);
+  border: 5px solid #fff;
+}
+.deco-sx { transform: rotate(-8deg); }
+.deco-dx { transform: rotate(8deg); }
+.home-sotto { font-size: clamp(22px, 2.6vw, 32px); color: var(--testo-tenue); margin: 10px 0 4px; }
+
+.home h2 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  color: var(--verde);
+  margin: 22px 0 12px;
+}
+
+/* Classifica */
+.home-classifica {
+  background: rgba(255, 250, 242, 0.9);
+  border-radius: 28px;
+  box-shadow: var(--ombra);
+  padding: 6px 24px 18px;
+}
+.podio { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.contro { font-family: var(--font-titoli); font-size: clamp(30px, 4vw, 54px); color: var(--oro-scuro); }
+.carta-classifica {
+  --c: var(--colore-s0);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: #fff;
+  border: 5px solid color-mix(in srgb, var(--c) 40%, transparent);
+}
+.carta-classifica.squadra-1 { --c: var(--colore-s1); }
+.carta-classifica.in-testa { border-color: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--oro) 60%, transparent); }
+.carta-classifica img {
+  width: clamp(80px, 9vw, 130px); height: clamp(80px, 9vw, 130px);
+  border-radius: 50%; object-fit: cover; border: 5px solid var(--c);
+}
+.carta-classifica .nome-squadra { font-size: clamp(22px, 2.4vw, 34px); -webkit-line-clamp: 3; }
+.punti-classifica { text-align: center; font-size: 20px; color: var(--testo-tenue); }
+.punti-classifica strong { display: block; font-size: clamp(48px, 6vw, 84px); color: var(--testo); line-height: 1; }
+.corona { position: absolute; top: -26px; left: 24px; font-size: 40px; }
+.home-azioni { display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+
+.storico { margin-top: 14px; font-size: 20px; }
+.storico summary { cursor: pointer; font-weight: 600; color: var(--testo-tenue); min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+.storico summary::-webkit-details-marker { display: none; }
+.storico summary::before { content: '▸'; transition: transform 0.2s; }
+.storico[open] summary::before { transform: rotate(90deg); }
+.storico ol { margin: 6px 0 0; padding-left: 1.4em; }
+.storico li { margin-bottom: 4px; }
+.storico-data { color: var(--testo-tenue); font-size: 0.9em; }
+
+/* Giochi */
+.griglia-giochi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.carta-gioco {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: 26px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--testo);
+  box-shadow: var(--ombra);
+  border: 4px solid transparent;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.carta-gioco:hover, .carta-gioco:focus-visible { transform: translateY(-4px) rotate(-0.5deg); box-shadow: var(--ombra-forte); border-color: var(--oro); }
+.carta-gioco img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--crema); }
+.carta-gioco-testo { padding: 12px 18px 16px; }
+.carta-gioco h3 { font-family: var(--font-titoli); font-weight: 400; color: var(--rosso); font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 0.2em; }
+.carta-gioco p { margin: 0 0 6px; font-size: 21px; }
+.carta-gioco-meta { color: var(--testo-tenue); font-weight: 600; font-size: 19px !important; }
+
+.home-piede { margin-top: 30px; text-align: center; color: var(--testo-tenue); font-size: 16px; }
+.home-piede p { margin: 4px 0; }
+
+/* Finestra "Imposta squadre" */
+.finestra-squadre { width: min(1200px, 96vw); }
+.finestra-squadre .finestra-corpo { font-size: var(--testo-ui); }
+.due-colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.colonna-squadra { display: flex; flex-direction: column; gap: 6px; }
+.colonna-squadra .gruppo-titolo { margin-top: 6px; display: block; }
+.anteprima-squadra {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 700; font-size: 26px; color: var(--c);
+}
+.anteprima-squadra img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 4px solid var(--c); }
+.scelte-colore .scelta span { min-height: 52px; padding: 0 12px; font-size: 18px; }
+.campione { display: inline-block; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(0, 0, 0, 0.2); }
+.scelte-mascotte { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.scelta-mascotte { position: relative; cursor: pointer; }
+.scelta-mascotte input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scelta-mascotte img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; display: block;
+  border-radius: 14px; border: 4px solid transparent; background: var(--crema);
+}
+.scelta-mascotte input:checked + img { border-color: var(--verde); box-shadow: 0 0 0 3px var(--oro); }
+.scelta-mascotte input:focus-visible + img { outline: 4px solid var(--oro); }
+.impostazioni-comuni { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 16px; padding-top: 12px; border-top: 2px dashed rgba(42, 29, 26, 0.15); }
+
+@media (max-width: 800px) {
+  .podio { grid-template-columns: 1fr; }
+  .contro { text-align: center; }
+  .due-colonne { grid-template-columns: 1fr; }
+  .home-comandi { margin-bottom: 4px; }
+  .home-deco { display: none; }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giochi di Natale in classe</title>
+  <meta name="description" content="Giochi di Natale per la classe, da proiettare sulla LIM: due squadre si sfidano.">
+  <link rel="icon" href="assets/img/icone/stella.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/font.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-radice="." class="pagina-home">
+  <div id="app" class="app home">
+    <header class="home-testata">
+      <div class="home-comandi" id="home-comandi"></div>
+      <div class="home-titolo">
+        <img class="home-deco deco-sx" src="assets/img/albero.jpg" alt="">
+        <h1>Giochi di Natale <span>in classe</span></h1>
+        <img class="home-deco deco-dx" src="assets/img/babbo-natale.jpg" alt="">
+      </div>
+      <p class="home-sotto">Due squadre, tante sfide. Scegliete un gioco!</p>
+    </header>
+
+    <section class="home-classifica" aria-labelledby="titolo-classifica">
+      <h2 id="titolo-classifica">🏆 Classifica generale</h2>
+      <div class="podio" id="podio"></div>
+      <div class="home-azioni">
+        <button type="button" class="btn btn-verde" id="btn-squadre">👥 Imposta squadre</button>
+        <button type="button" class="btn btn-chiaro" id="btn-azzera">🧹 Azzera classifica</button>
+      </div>
+      <details class="storico" id="storico">
+        <summary>Ultime partite</summary>
+        <ol id="lista-storico"></ol>
+      </details>
+    </section>
+
+    <section class="home-giochi" aria-labelledby="titolo-giochi">
+      <h2 id="titolo-giochi">🎄 Scegliete un gioco</h2>
+      <div class="griglia-giochi" id="griglia-giochi"></div>
+    </section>
+
+    <footer class="home-piede">
+      <p>I nomi delle squadre e i punteggi restano solo su questo computer. Nessun dato viene inviato in rete.</p>
+      <p>Font Fredoka e Berkshire Swash (licenza SIL OFL). Melodie di pubblico dominio.</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p style="font-size:28px;padding:20px">Per giocare serve JavaScript attivo nel browser.</p>
+  </noscript>
+
+  <script src="dati/soggetti.js"></script>
+  <script src="js/comune/archivio.js"></script>
+  <script src="js/comune/utilita.js"></script>
+  <script src="js/comune/suoni.js"></script>
+  <script src="js/comune/squadre.js"></script>
+  <script src="js/comune/neve.js"></script>
+  <script src="js/comune/finestre.js"></script>
+  <script src="js/comune/catalogo.js"></script>
+  <script src="js/editor-squadre.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+In questa cartella puoi mettere le canzoni per il Freeze Dance.
+
+1. Copia qui i file audio (per esempio .mp3).
+2. Apri il file dati/musica.js e scrivi i loro nomi nell'elenco,
+   per esempio: "assets/audio/canzone-1.mp3",
+3. Salva e ricarica la pagina del Freeze Dance.
+
+In alternativa, durante il gioco puoi scegliere le canzoni dal computer
+con il pulsante "Scegli le canzoni", senza toccare nessun file.
+Se non c'è musica, il gioco suona melodie di Natale di pubblico dominio.
